@@ -1,0 +1,96 @@
+﻿<Window x:Class="PathfindingVisualizer.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PathfindingVisualizer.UI"
+        xmlns:vm ="clr-namespace:PathfindingVisualizer.UI.ViewModels"
+        xmlns:algo="clr-namespace:PathfindingVisualizer.Core.Algorithms;assembly=PathfindingVisualizer.Core"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Сайдбар -->
+        <StackPanel Grid.Column="0" Margin="10">
+            <TextBlock Text="Режим малювання" FontWeight="Bold" Margin="0,0,0,5"/>
+            <RadioButton Content="Стіна" GroupName="Mode" IsChecked="True"
+             Command="{Binding SetModeCommand}" 
+             CommandParameter="{x:Static vm:DrawMode.Wall}" Margin="0,3"/>
+            <RadioButton Content="Гумка" GroupName="Mode"
+             Command="{Binding SetModeCommand}" 
+             CommandParameter="{x:Static vm:DrawMode.Erase}" Margin="0,3"/>
+            <RadioButton Content="Старт" GroupName="Mode"
+             Command="{Binding SetModeCommand}" 
+             CommandParameter="{x:Static vm:DrawMode.Start}" Margin="0,3"/>
+            <RadioButton Content="Фініш" GroupName="Mode"
+             Command="{Binding SetModeCommand}" 
+             CommandParameter="{x:Static vm:DrawMode.Finish}" Margin="0,3"/>
+            <RadioButton Content="Трава (1)" GroupName="Mode"
+             Command="{Binding SetModeCommand}" CommandParameter="{x:Static vm:DrawMode.Grass}" Margin="0,3"/>
+            <RadioButton Content="Пісок (3)" GroupName="Mode"
+             Command="{Binding SetModeCommand}" CommandParameter="{x:Static vm:DrawMode.Sand}" Margin="0,3"/>
+            <RadioButton Content="Вода (5)" GroupName="Mode"
+             Command="{Binding SetModeCommand}" CommandParameter="{x:Static vm:DrawMode.Water}" Margin="0,3"/>
+            <Button Content="Очистити карту" 
+        Command="{Binding ClearMapCommand}" 
+        Margin="0,15,0,0" Padding="5"/>
+            <Button Content="BFS" 
+        Command="{Binding RunAlgorithmCommand}" 
+        Margin="0,5,0,0" Padding="5">
+                <Button.CommandParameter>
+                    <algo:BfsPathfinder />
+                </Button.CommandParameter>
+            </Button>
+            <Button Content="DFS" 
+        Command="{Binding RunAlgorithmCommand}" 
+        Margin="0,5,0,0" Padding="5">
+                <Button.CommandParameter>
+                    <algo:DfsPathfinder />
+                </Button.CommandParameter>
+            </Button>
+            <Button Content="Dijkstra" 
+Command="{Binding RunAlgorithmCommand}" 
+Margin="0,5,0,0" Padding="5">
+                <Button.CommandParameter>
+                    <algo:DijkstraPathfinder />
+                </Button.CommandParameter>
+            </Button>
+            <Button Content="A*" 
+Command="{Binding RunAlgorithmCommand}" 
+Margin="0,5,0,0" Padding="5">
+                <Button.CommandParameter>
+                    <algo:AStarPathfinder />
+                </Button.CommandParameter>
+            </Button>
+            <Button Content="Greedy" 
+Command="{Binding RunAlgorithmCommand}" 
+Margin="0,5,0,0" Padding="5">
+                <Button.CommandParameter>
+                    <algo:GreedyBestFirstPathfinder />
+                </Button.CommandParameter>
+            </Button>
+        </StackPanel>
+        
+
+        <!-- Поле сітки -->
+        <ItemsControl Grid.Column="1" ItemsSource="{Binding Cells}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Rows="{Binding Rows}" Columns="{Binding Columns}" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="{Binding CellBrush}" BorderBrush="Gray" BorderThickness="0.5"
+                MouseLeftButtonDown="Cell_MouseLeftButtonDown"
+                MouseEnter="Cell_MouseEnter"/>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </Grid>
+</Window>
