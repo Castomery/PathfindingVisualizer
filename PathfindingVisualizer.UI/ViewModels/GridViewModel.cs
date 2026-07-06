@@ -9,6 +9,7 @@ using CommunityToolkit.Mvvm.Input;
 using PathfindingVisualizer.Core.Algorithms;
 using PathfindingVisualizer.Core.Interfaces;
 using PathfindingVisualizer.Core.Models;
+using PathfindingVisualizer.Core.Services;
 using PathfindingVisualizer.UI.Services;
 
 namespace PathfindingVisualizer.UI.ViewModels
@@ -25,6 +26,19 @@ namespace PathfindingVisualizer.UI.ViewModels
 
         [ObservableProperty]
         private DrawMode _selectedMode = DrawMode.Wall;
+
+        [ObservableProperty]
+        private int _cellsChecked;
+
+        [ObservableProperty]
+        private int _pathLength;
+
+        [ObservableProperty]
+        private double _elapsedMilliseconds;
+
+        [ObservableProperty]
+        private bool _pathFound;
+
 
         public GridViewModel(int rows, int cols)
         {
@@ -126,7 +140,13 @@ namespace PathfindingVisualizer.UI.ViewModels
                 cellViewModel.NotifyStateChanged();
             }
 
-            var steps = algorithm.FindPath(_grid, allowDiagonal: false);
+            var (result, steps) = PathfindingAnalyzer.Run(algorithm, _grid, allowDiagonal: false);
+            
+            CellsChecked = result.CellsChecked;
+            PathLength = result.PathLength;
+            ElapsedMilliseconds = result.ElapsedMilliseconds;
+            PathFound = result.PathFound;
+
             _player.Start(steps);
         }
 
